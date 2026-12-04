@@ -1,206 +1,236 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robert Alejandro Jimenez Roa | Portafolio</title>
-  <meta name="description" content="Proyectos de mi proceso en Riwi: de los primeros comandos de terminal a una landing con Tailwind CSS.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robert Alejandro Jiménez Roa · Desarrollador backend junior</title>
+<meta name="description" content="Portafolio de Robert Alejandro Jiménez Roa: desarrollador backend junior en formación en Riwi, Medellín. Node.js, estructuras de datos, bases de datos y web.">
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#fff; --text:#16181d; --muted:#5b6270; --line:#e3e6ec;
+  --accent:#0f766e; --accent-ink:#fff; --tag:#e6f4f1; --tag-ink:#0b5a53;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1116; --surface:#161b22; --text:#e8ebf0; --muted:#9aa3b2; --line:#262d38;
+        --accent:#2dd4bf; --accent-ink:#06201d; --tag:#12302d; --tag-ink:#7ee8da;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+header.top strong{font-size:.95rem}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:.9rem}
+nav a:hover,nav a:focus-visible{color:var(--text)}
+.hero{padding:72px 0 48px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--tag-ink);background:var(--tag);padding:6px 12px;border-radius:999px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:18px 0 12px;letter-spacing:-.02em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-weight:600;font-size:.95rem}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:40px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact b{display:block;font-size:1.6rem;line-height:1.1}
+.fact span{color:var(--muted);font-size:.88rem}
+section{padding:44px 0}
+h2{font-size:1.6rem;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--accent)}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.card ul{margin:0 0 14px;padding-left:18px;font-size:.92rem}
+.card li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 14px}
+.tag{font-size:.78rem;background:var(--tag);color:var(--tag-ink);padding:3px 9px;border-radius:999px}
+.card .links a{font-weight:600;font-size:.9rem;color:var(--accent);text-decoration:none;margin-right:14px}
+.card .links a:hover{text-decoration:underline}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.skill h3{margin:0 0 10px;font-size:1rem}
+.skill .tags{margin:0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.how div{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+.how b{display:block}
+.how span{color:var(--muted);font-size:.93rem}
+.more{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.more li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.more a{font-weight:600;color:var(--accent);text-decoration:none}
+.more a:hover{text-decoration:underline}
+.more span{color:var(--muted);font-size:.93rem}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px;text-align:center}
+.contact p{color:var(--muted);max-width:520px;margin:8px auto 20px}
+footer{padding:28px 0 44px;color:var(--muted);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){nav a:not(.keep){display:none}}
+</style>
 </head>
 <body>
+<header class="top">
+  <div class="wrap">
+    <strong>Robert Jiménez</strong>
+    <nav aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto" class="keep">Contacto</a>
+    </nav>
+  </div>
+</header>
 
-  <header class="barra">
-    <a class="marca" href="#inicio">Robert Alejandro Jimenez Roa</a>
-    <a class="github" href="https://github.com/Roa1715" target="_blank" rel="noopener">github.com/Roa1715</a>
-  </header>
+<main>
+<div class="wrap">
 
-  <main id="inicio">
+  <div class="hero">
+    <span class="badge">Disponible de 6 a. m. a 12 m. mientras estudio</span>
+    <h1>Robert Alejandro Jiménez Roa</h1>
+    <p class="lead">Desarrollador junior backend en formación en Riwi, en Medellín. Escribo lógica en Node.js con estructuras de datos propias, trabajo con bases de datos y dejo cada proyecto probado y documentado.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contacto">Hablemos</a>
+      <a class="btn" href="https://github.com/Roa1715" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://wa.me/573007379136" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>30</b><span>repositorios públicos en GitHub</span></div>
+      <div class="fact"><b>4</b><span>proyectos de algoritmos en Node.js sin dependencias</span></div>
+      <div class="fact"><b>43</b><span>pruebas automatizadas aprobadas en tres de ellos</span></div>
+      <div class="fact"><b>3</b><span>frameworks de CSS: propio, Bootstrap y Tailwind</span></div>
+    </div>
+  </div>
 
-    <section class="portada">
-      <h1>Aprendo a programar una semana a la vez.</h1>
-      <p class="intro">Estos son los proyectos de mi proceso en Riwi, desde los primeros comandos de terminal hasta una landing hecha con Tailwind CSS.</p>
+  <section id="proyectos" aria-labelledby="h-proy">
+    <h2 id="h-proy">Proyectos destacados</h2>
+    <p class="sub">Lo más representativo de mi GitHub, en el orden que más dice sobre cómo trabajo.</p>
+    <div class="grid">
 
-      <figure class="perfil">
-        <div class="dibujo">
-          <svg viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="Perfil de una subida con cuatro paradas: terminal y Python, HTML y CSS, Bootstrap y Tailwind CSS.">
-            <path class="relleno" d="M0,238 C60,232 80,205 125,205 S300,160 375,150 S560,105 625,95 S810,50 875,40 S960,30 1000,28 L1000,260 L0,260 Z"/>
-            <path class="linea" d="M0,238 C60,232 80,205 125,205 S300,160 375,150 S560,105 625,95 S810,50 875,40 S960,30 1000,28"/>
-          </svg>
-          <span class="punto" aria-hidden="true" style="left:12.5%;top:78.85%;animation-delay:.55s"></span>
-          <span class="punto" aria-hidden="true" style="left:37.5%;top:57.69%;animation-delay:.95s"></span>
-          <span class="punto" aria-hidden="true" style="left:62.5%;top:36.54%;animation-delay:1.35s"></span>
-          <span class="punto cima" aria-hidden="true" style="left:87.5%;top:15.38%;animation-delay:1.8s"></span>
-        </div>
-        <ol class="paradas">
-          <li><a href="#terminal"><strong>Terminal y Python</strong><span>Los primeros ejercicios</span></a></li>
-          <li><a href="#semana1"><strong>Semana 1</strong><span>HTML y CSS</span></a></li>
-          <li><a href="#semana2"><strong>Semana 2</strong><span>Grid, Flexbox y Bootstrap</span></a></li>
-          <li><a href="#semana3"><strong>Semana 3</strong><span>Tailwind CSS</span></a></li>
-        </ol>
-      </figure>
-    </section>
-
-    <section class="parada" id="terminal" aria-labelledby="t-terminal">
-      <div class="parada-titulo">
-        <span class="cuando">Antes de la semana 1</span>
-        <h2 id="t-terminal">Terminal y Python</h2>
-      </div>
-      <div class="parada-cuerpo">
-        <p class="lead">Mis primeros ejercicios: organizar y respaldar archivos desde la terminal, y escribir los primeros programas en Python.</p>
-        <ul class="repos">
-          <li>
-            <a href="https://github.com/Roa1715/Riwi" target="_blank" rel="noopener">Riwi</a>
-            <span>Estructura de carpetas para una empresa ficticia (administración, clientes, proyectos, reportes y respaldos) y un portal de clientes en HTML y CSS.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Roa1715/ProyectoCoders" target="_blank" rel="noopener">ProyectoCoders</a>
-            <span>Práctica de terminal: carpetas de código, configuración, documentación y copias de respaldo.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Roa1715/ProyectoTerminal" target="_blank" rel="noopener">ProyectoTerminal</a>
-            <span>Notas y pendientes organizados en carpetas con comandos.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Roa1715/salchipapa-solucion" target="_blank" rel="noopener">salchipapa-solucion</a>
-            <span>Una receta convertida en algoritmo de Python, con preguntas por consola y condicionales.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Roa1715/por" target="_blank" rel="noopener">por</a>
-            <span>Mi primer programa en Python (pide el nombre y saluda) y mi primera página HTML.</span>
-          </li>
+      <article class="card">
+        <h3>Algoritmia 2</h3>
+        <p>Cuatro productos en Node.js con las estructuras de datos escritas desde cero.</p>
+        <ul>
+          <li><b>Ruta Paisa:</b> rutas mínimas con BFS, índice BST y orden topológico.</li>
+          <li><b>Libro Abierto:</b> búsqueda binaria, Merge y Quick Sort, autocompletar.</li>
+          <li><b>Patitas:</b> listas, colas y pilas con deshacer y rehacer.</li>
         </ul>
-        <p class="tec">Tecnologías: terminal, Python, HTML, CSS.</p>
-      </div>
-    </section>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Estructuras de datos</span><span class="tag">Big O</span><span class="tag">Pruebas</span></div>
+        <div class="links"><a href="https://github.com/Roa1715/Algoritmia_2" target="_blank" rel="noopener">Ver código →</a></div>
+      </article>
 
-    <section class="parada" id="semana1" aria-labelledby="t-semana1">
-      <div class="parada-titulo">
-        <span class="cuando">Semana 1</span>
-        <h2 id="t-semana1">Rueda Libre con HTML y CSS</h2>
-      </div>
-      <div class="parada-cuerpo">
-        <p class="lead">El primer sitio de <em>Rueda Libre</em>, un negocio ficticio de alquiler de bicicletas y recorridos guiados en Medellín: portada, tarifas, formulario de reservas y página de confirmación.</p>
-        <ul class="repos">
-          <li>
-            <a href="https://github.com/Roa1715/semana1Riwi" target="_blank" rel="noopener">semana1Riwi</a>
-            <span>Cuatro páginas HTML, hoja de estilos propia, fotos de las bicicletas y una bitácora donde anoté qué hace cada tecnología: HTML como esqueleto, CSS como diseño y JavaScript como interacción.</span>
-          </li>
+      <article class="card">
+        <h3>Asistente de Conocimiento Riwi</h3>
+        <p>IA con criterio: primero la experiencia de usuario, luego las reglas, luego el proveedor.</p>
+        <ul>
+          <li>Maqueta accesible con estados de carga, error y salida a un coach humano.</li>
+          <li>Reglas de IA responsable en código (Ley 1581), con 11 pruebas.</li>
+          <li>Matriz ponderada para elegir el proveedor con evidencia.</li>
         </ul>
-        <p class="tec">Tecnologías: HTML, CSS.</p>
-      </div>
-    </section>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Accesibilidad</span><span class="tag">IA responsable</span></div>
+        <div class="links"><a href="https://github.com/Roa1715/AI_DEV_TOOLS" target="_blank" rel="noopener">Ver código →</a></div>
+      </article>
 
-    <section class="parada" id="semana2" aria-labelledby="t-semana2">
-      <div class="parada-titulo">
-        <span class="cuando">Semana 2</span>
-        <h2 id="t-semana2">Accesibilidad, Grid, Flexbox y Bootstrap</h2>
-      </div>
-      <div class="parada-cuerpo">
-        <p class="lead">El mismo sitio de Rueda Libre, reconstruido en tres días: primero con CSS propio, luego comparado con Bootstrap 5.3 y al final migrado con la marca personalizada.</p>
-        <ul class="repos">
-          <li>
-            <a href="https://github.com/Roa1715/semana2riwi/tree/dia1" target="_blank" rel="noopener">Día 1</a>
-            <span>HTML semántico y accesible: idioma de la página, jerarquía de títulos, formularios con <code>fieldset</code> y textos alternativos. Diseño adaptable con Grid y Flexbox.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Roa1715/semana2riwi/tree/dia2" target="_blank" rel="noopener">Día 2</a>
-            <span>Prueba comparativa de CSS propio contra Bootstrap, y tres conflictos entre ambos que diagnostiqué con las herramientas del navegador.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Roa1715/semana2riwi/tree/dia3" target="_blank" rel="noopener">Día 3</a>
-            <span>Migración completa a Bootstrap 5.3 con colores y tipografía de la marca, un botón con buen contraste, carrusel de promociones y modal de políticas en el formulario.</span>
-          </li>
+      <article class="card">
+        <h3>Riwi Asistencia · análisis de datos</h3>
+        <p>Base de datos de asistencia y seguimiento de riesgo de 30 coders (datos ficticios).</p>
+        <ul>
+          <li>Hojas con fórmulas, validaciones y tablero de KPIs.</li>
+          <li>Script de Apps Script que crea la hoja y el formulario.</li>
+          <li>Guía para dashboards en Looker Studio y Power BI.</li>
         </ul>
-        <p class="tec">Tecnologías: HTML, CSS, Bootstrap 5.3. <a href="https://github.com/Roa1715/semana2riwi" target="_blank" rel="noopener">Ver el repositorio</a>.</p>
-      </div>
-    </section>
+        <div class="tags"><span class="tag">Google Sheets</span><span class="tag">Apps Script</span><span class="tag">Excel</span></div>
+        <div class="links"><a href="https://github.com/Roa1715/analisis_de_datos" target="_blank" rel="noopener">Ver código →</a></div>
+      </article>
 
-    <section class="parada actual" id="semana3" aria-labelledby="t-semana3">
-      <div class="parada-titulo">
-        <span class="cuando">Semana 3</span>
-        <h2 id="t-semana3">Rueda Nocturna con Tailwind CSS</h2>
-      </div>
-      <div class="parada-cuerpo">
-        <p class="lead">Una campaña nueva para Rueda Libre: rodadas de noche, de jueves a sábado. Con ella pasé de Bootstrap a Tailwind CSS 4.</p>
-        <ul class="repos">
-          <li>
-            <a href="https://github.com/Roa1715/Semana_3/tree/dia1" target="_blank" rel="noopener">Día 1</a>
-            <span>Introducción a Tailwind: landing de la campaña y un kit de componentes con botones, tarjeta de ruta, alertas y campos de formulario.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Roa1715/Semana_3/tree/dia2" target="_blank" rel="noopener">Día 2</a>
-            <span>Tema propio con <code>@theme</code> (fuentes y colores de marca) y un botón reutilizable con <code>@apply</code>.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Roa1715/Semana_3/tree/dia3" target="_blank" rel="noopener">Día 3</a>
-            <span>Landing completa con rutas, planes y un formulario de inscripción que valida nombre, correo y celular en el navegador.</span>
-          </li>
+      <article class="card">
+        <h3>TerraVerdant</h3>
+        <p>Juego sandbox 2D estilo Terraria, hecho solo con JavaScript puro en el navegador.</p>
+        <ul>
+          <li>Mundo procedural con biomas, cuevas y minerales.</li>
+          <li>Crafteo, agricultura, combate, ciclo día/noche y clima.</li>
+          <li>Guardado automático y exportación del mundo en JSON.</li>
         </ul>
-        <p class="tec">Tecnologías: HTML, Tailwind CSS 4. La bitácora incluye una comparativa entre Bootstrap y Tailwind. <a href="https://github.com/Roa1715/Semana_3" target="_blank" rel="noopener">Ver el repositorio</a>.</p>
-      </div>
-    </section>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Web Audio</span><span class="tag">localStorage</span></div>
+        <div class="links"><a href="https://github.com/Roa1715/terraverdant" target="_blank" rel="noopener">Ver código →</a></div>
+      </article>
 
-    <section class="parada desvio" id="php" aria-labelledby="t-php">
-      <div class="parada-titulo">
-        <span class="cuando">Aparte</span>
-        <h2 id="t-php">Formulario con base de datos</h2>
-      </div>
-      <div class="parada-cuerpo">
-        <p class="lead">Un formulario web que guarda en una base de datos el nombre, el celular y el correo de quien lo llena, y luego muestra una página de confirmación.</p>
-        <ul class="repos">
-          <li>
-            <a href="https://github.com/Roa1715/formulario_con_bases_de_datos" target="_blank" rel="noopener">formulario_con_bases_de_datos</a>
-            <span>El formulario en HTML y CSS envía los datos por POST a un script en PHP que los inserta en MySQL.</span>
-          </li>
+      <article class="card">
+        <h3>Rueda Libre y Rueda Nocturna</h3>
+        <p>El mismo sitio de alquiler de bicicletas llevado por tres tecnologías de CSS.</p>
+        <ul>
+          <li>HTML semántico, Grid y Flexbox con CSS propio.</li>
+          <li>Migración a Bootstrap 5.3 con marca personalizada.</li>
+          <li>Landing con Tailwind 4, tema propio y formulario de inscripción.</li>
         </ul>
-        <p class="tec">Tecnologías: HTML, CSS, PHP, MySQL.</p>
-      </div>
-    </section>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span><span class="tag">Responsive</span></div>
+        <div class="links"><a href="https://github.com/Roa1715/semana2riwi" target="_blank" rel="noopener">Semana 2 →</a><a href="https://github.com/Roa1715/Semana_3" target="_blank" rel="noopener">Semana 3 →</a></div>
+      </article>
 
-    <section class="parada desvio" id="merca" aria-labelledby="t-merca">
-      <div class="parada-titulo">
-        <span class="cuando">Proyecto en grupo</span>
-        <h2 id="t-merca">Merca Fácil</h2>
-      </div>
-      <div class="parada-cuerpo">
-        <p class="lead">Una página para comparar el costo del mercado: armas tu lista de productos, fijas un presupuesto y ves cuánto cuesta en cada supermercado, con recetas sugeridas según lo que elegiste.</p>
-        <ul class="repos">
-          <li>
-            <a href="https://github.com/Juan-Orozco/merca-facil" target="_blank" rel="noopener">merca-facil</a>
-            <span>Hecha en equipo con una herramienta de IA. Los componentes están en React, los cálculos en TypeScript y los precios en una base de datos de supermercados.</span>
-          </li>
+      <article class="card">
+        <h3>Fortnite 3D</h3>
+        <p>Mini battle royale 3D para el navegador, sin instalar nada.</p>
+        <ul>
+          <li>Seis armas, planeo inicial, trampolines y construcción.</li>
+          <li>Proyectiles con daño en área y mira telescópica.</li>
         </ul>
-        <p class="tec">Tecnologías: Next.js, React, TypeScript, Tailwind CSS.</p>
+        <div class="tags"><span class="tag">Three.js</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span></div>
+        <div class="links"><a href="https://github.com/Roa1715/fornite-3d" target="_blank" rel="noopener">Ver código →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="h-mas">
+    <h2 id="h-mas">También en mi GitHub</h2>
+    <p class="sub">Práctica constante y trabajo en equipo.</p>
+    <ul class="more">
+      <li><a href="https://github.com/Juan-Orozco/merca-facil" target="_blank" rel="noopener">Merca Fácil</a> <span>· comparador de mercado hecho en equipo con Next.js y React.</span></li>
+      <li><a href="https://github.com/Roa1715/dom-ejercicios" target="_blank" rel="noopener">DOM Ejercicios</a> <span>· 15 ejercicios: eventos, formularios, calculadora de IMC, gestor de tareas.</span></li>
+      <li><a href="https://github.com/Roa1715/Cafe_Origen_Algoritmia_2" target="_blank" rel="noopener">Café Origen</a> <span>· analítica de ventas con el historial de cómo evolucionó el código.</span></li>
+      <li><a href="https://github.com/Roa1715/repo_para_la_prueba" target="_blank" rel="noopener">Guía HTML5 + Tailwind</a> <span>· página responsive sin una línea de CSS propio, con bitácora.</span></li>
+      <li><a href="https://github.com/Roa1715/formulario_con_bases_de_datos" target="_blank" rel="noopener">Formulario con base de datos</a> <span>· primer contacto con PHP y MySQL.</span></li>
+    </ul>
+  </section>
+
+  <section id="habilidades" aria-labelledby="h-hab">
+    <h2 id="h-hab">Habilidades</h2>
+    <p class="sub">Lo que he usado en proyectos reales de mi repositorio.</p>
+    <div class="skills">
+      <div class="skill"><h3>Frontend</h3><div class="tags"><span class="tag">HTML5 semántico</span><span class="tag">CSS3</span><span class="tag">Grid y Flexbox</span><span class="tag">Bootstrap 5</span><span class="tag">Tailwind 4</span><span class="tag">JavaScript ES6+</span><span class="tag">DOM</span><span class="tag">Canvas</span><span class="tag">Three.js</span></div></div>
+      <div class="skill"><h3>Backend y datos</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Python básico</span><span class="tag">Google Sheets</span><span class="tag">Apps Script</span><span class="tag">Excel</span></div></div>
+      <div class="skill"><h3>Fundamentos</h3><div class="tags"><span class="tag">Listas, pilas y colas</span><span class="tag">Árboles BST</span><span class="tag">Grafos BFS/DFS</span><span class="tag">Ordenamiento</span><span class="tag">Big O</span><span class="tag">Recursión</span></div></div>
+      <div class="skill"><h3>Herramientas</h3><div class="tags"><span class="tag">Git y GitHub</span><span class="tag">Ramas</span><span class="tag">Terminal</span><span class="tag">Pruebas en Node</span><span class="tag">IA generativa</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">Cómo trabajo</h2>
+    <p class="sub">Hábitos que se ven en mis repositorios.</p>
+    <div class="how">
+      <div><b>Documento lo que hago</b><span>Cada proyecto tiene README con cómo ejecutarlo y, en varios, una bitácora de decisiones.</span></div>
+      <div><b>Pruebo antes de entregar</b><span>Escribo pruebas y casos borde: entradas vacías, datos sucios y errores reproducidos.</span></div>
+      <div><b>Cuido la accesibilidad</b><span>HTML semántico, contraste alto y respeto por prefers-reduced-motion.</span></div>
+      <div><b>Aprendo rápido</b><span>Del terminal y Python a Node.js, grafos y Tailwind en pocas semanas. Inglés básico, leo documentación técnica con apoyo.</span></div>
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="h-con">
+    <div class="contact">
+      <h2 id="h-con">¿Buscas un desarrollador junior?</h2>
+      <p>Estoy estudiando y busco un trabajo de medio tiempo, de 6 a. m. a 12 m., en Medellín o remoto, donde pueda aportar en backend y aprender de un equipo. Escríbeme y te respondo pronto.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn primary" href="mailto:robert2010jimen3z@gmail.com">robert2010jimen3z@gmail.com</a>
+        <a class="btn" href="https://wa.me/573007379136" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn" href="https://github.com/Roa1715" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="parada desvio" id="ia" aria-labelledby="t-ia">
-      <div class="parada-titulo">
-        <span class="cuando">Aparte</span>
-        <h2 id="t-ia">Ejercicios con IA</h2>
-      </div>
-      <div class="parada-cuerpo">
-        <p class="lead">Tres ejercicios de las sesiones de inteligencia artificial de la semana 2.</p>
-        <ul class="repos">
-          <li>
-            <a href="https://github.com/Roa1715/IA_SEMANA2" target="_blank" rel="noopener">IA_SEMANA2</a>
-            <span>Un algoritmo que ordena tres números de menor a mayor; el borrador descargable de la actividad «Tres cupos, ocho estudiantes», con dos consultas a la IA comparadas; y la página Merca Fácil, que está en la parada anterior.</span>
-          </li>
-        </ul>
-        <p class="tec">Tecnologías: algoritmos y herramientas de IA.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="pie">
-    <p>Todo el trabajo de cada semana también está organizado por ramas en <a href="https://github.com/Roa1715/algoritmo" target="_blank" rel="noopener">algoritmo</a>.</p>
-    <p><a href="https://github.com/Roa1715" target="_blank" rel="noopener">Ver todos mis repositorios en GitHub</a></p>
-  </footer>
-
+</div>
+</main>
+<footer><div class="wrap">© 2026 Robert Alejandro Jiménez Roa · Hecho a mano con HTML y CSS</div></footer>
 </body>
 </html>
